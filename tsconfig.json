@@ -1,0 +1,9 @@
+{
+  "extends": [
+    "@famiglio/typescript-config/check/node-library.json",
+    "@famiglio/typescript-config/test/vitest.json"
+  ],
+  // The test layer replaces the exclude list of the check preset, so leave
+  // the build output and the coverage report out again.
+  "exclude": ["node_modules", "dist", "coverage"]
+}
