@@ -1,7 +1,7 @@
 {
   "name": "starter-monorepo",
   "private": true,
-  "description": "Starter template for TypeScript monorepos with the Famiglio toolchain: Turborepo, ESLint, Prettier, CSpell, Commitlint, Lefthook, Vitest and Changesets releases",
+  "description": "Starter template for TypeScript monorepos with the Famiglio toolchain: Turborepo, ESLint, Prettier, CSpell, Commitlint, Lefthook, Vitest, Changesets and drpx releases",
   "keywords": [
     "starter",
     "template",
@@ -17,7 +17,9 @@
     "vitest",
     "changesets",
     "famiglio",
-    "turborepo"
+    "turborepo",
+    "pnpm",
+    "drpx"
   ],
   "homepage": "https://github.com/famiglio/starter-monorepo#readme",
   "bugs": {
