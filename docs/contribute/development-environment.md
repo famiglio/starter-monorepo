@@ -1,6 +1,6 @@
 # Development Environment
 
-This guide explains which tools you need to work on starter-package, how to set up the repository and how to configure your editor.
+This guide explains which tools you need to work on starter-monorepo, how to set up the repository and how to configure your editor.
 
 ## Requirements
 
@@ -17,8 +17,8 @@ Install pnpm as described in the [pnpm installation guide](https://pnpm.io/insta
 ## Set Up the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/starter-package.git
-cd starter-package
+git clone https://github.com/YOUR-USERNAME/starter-monorepo.git
+cd starter-monorepo
 pnpm install
 ```
 
@@ -36,12 +36,12 @@ If the hooks are not installed, run `pnpm exec lefthook install`. To skip the ho
 ## Everyday Commands
 
 ```bash
-pnpm build      # compile src/ to dist/
-pnpm lint       # spelling, type checks, ESLint and formatting
-pnpm lint:fix   # apply the automatic fixes and check the rest
-pnpm test       # run the tests once
-pnpm test:watch # run the tests again when a file changes
-pnpm commit     # write a commit message with the interactive prompt
+pnpm build                                 # build every package with Turborepo
+pnpm lint                                  # spelling, type checks, ESLint and formatting
+pnpm lint:fix                              # apply the automatic fixes and check the rest
+pnpm test                                  # run the tests once
+pnpm --filter @famiglio/example test:watch # watch the tests of one package
+pnpm commit                                # write a commit message with the interactive prompt
 ```
 
 See [Package.json Scripts Naming Conventions](./package-json-scripts-naming-conventions.md) for every script.

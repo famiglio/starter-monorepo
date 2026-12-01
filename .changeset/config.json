@@ -6,7 +6,7 @@
   "changelog": [
     "@changesets/changelog-github",
     {
-      "repo": "famiglio/starter-package"
+      "repo": "famiglio/starter-monorepo"
     }
   ],
   "commit": false,

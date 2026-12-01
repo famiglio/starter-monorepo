@@ -10,8 +10,8 @@ Security fixes are released for the latest published version of the package. Upd
 
 Report them privately in one of these ways:
 
-- **GitHub (preferred):** [open a private security advisory](https://github.com/famiglio/starter-package/security/advisories/new) for this repository.
-- **Email:** write to [info@dcdavidev.me](mailto:info@dcdavidev.me) with `[starter-package security]` in the subject.
+- **GitHub (preferred):** [open a private security advisory](https://github.com/famiglio/starter-monorepo/security/advisories/new) for this repository.
+- **Email:** write to [info@dcdavidev.me](mailto:info@dcdavidev.me) with `[starter-monorepo security]` in the subject.
 
 Include as much of this information as you can:
 

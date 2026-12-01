@@ -1,6 +1,6 @@
 # Commit Message Style
 
-This guide explains how to write commit messages for starter-package. Every commit message must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification. The rules come from `@famiglio/commitlint-config`, and the interactive prompt comes from `@famiglio/cz-config`. Both packages share the same commit types and scopes.
+This guide explains how to write commit messages for starter-monorepo. Every commit message must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification. The rules come from `@famiglio/commitlint-config`, and the interactive prompt comes from `@famiglio/cz-config`. Both packages share the same commit types and scopes.
 
 ## Use the czg Prompt
 
@@ -61,9 +61,9 @@ feat: add the farewell function
 
 ### Scopes
 
-The scope is optional, and in this repository you can usually leave it out. The valid scopes are found when the configuration is loaded, by asking pnpm for the workspace packages:
+The scope is optional. Use it when a change affects one package only. The valid scopes are found when the configuration is loaded, by asking pnpm for the workspace packages:
 
-- The package name: `starter-package`.
+- The name of each workspace package, for example `@famiglio/example`.
 - `release`: reserved for release commits. Do not use it for other commits.
 
 Any other scope, such as `deps`, is rejected.

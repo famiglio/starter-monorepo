@@ -1,4 +1,4 @@
-// Renovate configuration for the starter package.
+// Renovate configuration for the starter monorepo.
 // Docs: https://docs.renovatebot.com/configuration-options/
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',

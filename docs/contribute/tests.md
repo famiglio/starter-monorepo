@@ -1,28 +1,28 @@
 # Tests
 
-This guide explains how to run the tests, how they are configured, and how to write new ones. The package is tested with [Vitest](https://vitest.dev/).
+This guide explains how to run the tests, how they are configured, and how to write new ones. Each package is tested with [Vitest](https://vitest.dev/).
 
 ## Run the Tests
 
-Run the tests once:
+Run the tests of every package once:
 
 ```bash
 pnpm test
 ```
 
-Run the tests in watch mode while you work. Vitest runs the tests again when a file changes:
+Run the tests of one package in watch mode while you work. Vitest runs the tests again when a file changes:
 
 ```bash
-pnpm test:watch
+pnpm --filter @famiglio/example test:watch
 ```
 
-Run one test file only. Pass a file name filter after the script name:
+Run one test file only. Pass a file name filter after the script name of the package:
 
 ```bash
-pnpm test index
+pnpm --filter @famiglio/example test index
 ```
 
-Write a coverage report to `coverage/` (open `coverage/index.html` in a browser):
+Write a coverage report to the `coverage/` folder of each package (open `coverage/index.html` in a browser):
 
 ```bash
 pnpm test:coverage
@@ -36,14 +36,14 @@ The [Code Quality, Tests, and Build](../../.github/workflows/code-quality-and-te
 
 ## Configuration
 
-- [`vitest.config.ts`](../../vitest.config.ts) runs the files in `tests/` that end with `.test.ts`, and restores mocks and environment variables after each test (`restoreMocks`, `unstubEnvs`).
-- The coverage report covers the files in `src/`, with the V8 provider.
+- Each package has its own `vitest.config.ts`, for example [`packages/example/vitest.config.ts`](../../packages/example/vitest.config.ts). It runs the files in the package's `tests/` folder that end with `.test.ts`, and restores mocks and environment variables after each test (`restoreMocks`, `unstubEnvs`).
+- The coverage report covers the files in the package's `src/` folder, with the V8 provider.
 - Vitest runs the TypeScript sources directly, so the tests do not need a build.
 
 ## Write Tests
 
 - Every new feature, utility function or bug fix must have tests.
-- Put the tests in the `tests/` folder, not next to the source files. `pnpm lint:types` type-checks them with the `test/vitest.json` preset of `@famiglio/typescript-config`. The build leaves `tests/` out.
+- Put the tests in the `tests/` folder of the package, not next to the source files. `pnpm lint:types` type-checks them with the `test/vitest.json` preset of `@famiglio/typescript-config`. The build leaves `tests/` out.
 - Name each test file after the module that it tests, with the `.test.ts` extension, for example `tests/parse-options.test.ts` for `src/parse-options.ts`. Put shared helpers in a file without `.test`, such as `tests/helpers.ts`.
 - Name the top-level `describe` block after the function or module under test:
 

@@ -1,6 +1,6 @@
 # Code Conventions
 
-This guide describes the code rules of starter-package. Most rules are enforced automatically: the repository lints, formats and spell-checks itself with `@famiglio/eslint-plugin`, `@famiglio/prettier-config` and `@famiglio/cspell-config`.
+This guide describes the code rules of starter-monorepo. Most rules are enforced automatically: the repository lints, formats and spell-checks itself with `@famiglio/eslint-plugin`, `@famiglio/prettier-config` and `@famiglio/cspell-config`.
 
 ## Language and Modules
 
@@ -92,7 +92,7 @@ The root [`eslint.config.mjs`](../../eslint.config.mjs) uses the `recommended` c
 
 ## Spelling (CSpell)
 
-`pnpm lint:spelling` checks every file with CSpell. The configuration is in [`.config/cspell.yaml`](../../.config/cspell.yaml). The pre-commit hook checks the staged files.
+`pnpm lint:spelling` checks every file with CSpell. The configuration is in [`.config/cspell.yaml`](../../.config/cspell.yaml). The pre-commit hook checks the staged files. Both show the suggested corrections of each unknown word, and both report an unknown `cspell:` directive, such as a misspelled `cspell:ignore`, which CSpell would otherwise skip silently.
 
 If CSpell reports a word that is correct:
 
@@ -104,6 +104,16 @@ If CSpell reports a word that is correct:
   ```
 
 Fix real misspellings. Do not add a word just to make the check pass.
+
+These CSpell commands help when a check fails. Run them from the repository root:
+
+| Command                                            | What it does                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------- |
+| `pnpm exec cspell check <file>`                    | Prints the file with the unknown words highlighted.                 |
+| `pnpm exec cspell trace --only-found <word>`       | Shows which dictionaries contain a word.                            |
+| `pnpm exec cspell suggestions <word>`              | Lists the suggested corrections for a word.                         |
+| `pnpm exec cspell dictionaries`                    | Lists the dictionaries that the configuration enables.              |
+| `echo '<text>' \| pnpm exec cspell stdin://<file>` | Checks a text as if it were in `<file>`, before you write it there. |
 
 ## Dependencies
 
@@ -118,7 +128,7 @@ Fix real misspellings. Do not add a word just to make the check pass.
 | `pnpm lint:fix`           | Applies the automatic ESLint and Prettier fixes, and checks types and spelling. |
 | `pnpm lint:workspace`     | Checks the code with ESLint.                                                    |
 | `pnpm lint:workspace:fix` | Checks the code and applies the automatic fixes.                                |
-| `pnpm lint:spelling`      | Checks spelling with CSpell.                                                    |
+| `pnpm lint:spelling`      | Checks spelling and `cspell:` directives with CSpell.                           |
 | `pnpm lint:types`         | Type-checks the sources and the tests.                                          |
 | `pnpm fmt`                | Formats all files with Prettier.                                                |
 | `pnpm fmt:check`          | Checks formatting and changes nothing.                                          |
