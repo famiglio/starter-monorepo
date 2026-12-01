@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://github.com/famiglio/spellbook/raw/refs/heads/main/schemas/drpx.schema.yml
 # drpx release configuration
 conventionalCommits: true
-engine: auto
+engine: changeset
 skipBuild: false
 skipGit: false
 skipPublish: false

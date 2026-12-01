@@ -16,6 +16,7 @@ concurrency:
 env:
   # Git hooks are not needed in CI.
   LEFTHOOK: 0
+  TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
   check:

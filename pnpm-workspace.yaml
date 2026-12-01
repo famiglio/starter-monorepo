@@ -13,15 +13,16 @@ catalog:
   '@changesets/cli': ^3.1.0
   '@commitlint/cli': ^21.3.0
   '@commitlint/config-conventional': ^21.3.0
-  '@famiglio/commitlint-config': ^1.1.1
-  '@famiglio/cspell-config': ^1.1.1
-  '@famiglio/cz-config': ^1.1.1
-  '@famiglio/drpx': ^1.1.1
-  '@famiglio/editorconfig': ^1.1.1
-  '@famiglio/eslint-plugin': ^1.1.1
-  '@famiglio/prettier-config': ^1.1.1
-  '@famiglio/vscode-config': ^1.1.1
-  '@famiglio/typescript-config': ^1.1.1
+  '@famiglio/commitlint-config': ^2.0.0
+  '@famiglio/cspell-config': ^2.0.0
+  '@famiglio/cz-config': ^2.0.0
+  '@famiglio/drpx': ^2.0.0
+  '@famiglio/editorconfig': ^2.0.0
+  '@famiglio/eslint-plugin': ^2.0.0
+  '@famiglio/prettier-config': ^2.0.0
+  '@famiglio/sbx': ^2.0.0
+  '@famiglio/vscode-config': ^2.0.0
+  '@famiglio/typescript-config': ^2.0.0
   '@types/node': ^26.6.11
   '@typescript/native': npm:typescript@7.1.0-beta
   '@vitest/coverage-v8': ^5.1.2
@@ -35,7 +36,7 @@ catalog:
   vitest: ^5.1.2
 
 minimumReleaseAgeExclude:
-  - '@famiglio/drpx@1.1.1'
+  - '@famiglio/drpx@2.0.0'
   - '@changesets/apply-release-plan@8.2.0'
   - '@changesets/assemble-release-plan@7.1.0'
   - '@changesets/changelog-git@1.0.1'
@@ -50,15 +51,18 @@ minimumReleaseAgeExclude:
   - '@changesets/should-skip-package@1.0.1'
   - '@changesets/types@7.1.0'
   - '@changesets/write@1.1.0'
-  - '@famiglio/eslint-plugin@1.1.1'
-  - '@famiglio/shared-spells@1.1.1'
-  - '@famiglio/cspell-config@1.1.1'
-  - '@famiglio/vscode-config@1.1.1'
-  - '@famiglio/editorconfig@1.1.1'
-  - '@famiglio/prettier-config@1.1.1'
-  - '@famiglio/commitlint-config@1.1.1'
-  - '@famiglio/cz-config@1.1.1'
-  - '@famiglio/typescript-config@1.1.1'
+  - '@famiglio/eslint-plugin@2.0.0'
+  - '@famiglio/shared-spells@2.0.0'
+  - '@famiglio/cspell-config@2.0.0'
+  - '@famiglio/vscode-config@2.0.0'
+  - '@famiglio/editorconfig@2.0.0'
+  - '@famiglio/prettier-config@2.0.0'
+  - '@famiglio/commitlint-config@2.0.0'
+  - '@famiglio/cz-config@2.0.0'
+  - '@famiglio/typescript-config@2.0.0'
+  - '@famiglio/sbx@2.0.0'
+  - '@famiglio/eslint-plugin-vuoto@2.0.0'
+  - '@famiglio/vuoto@2.0.0'
 
 publicHoistPattern:
   - '*prettier-plugin-*'
