@@ -73,5 +73,10 @@
       matchUpdateTypes: ['minor', 'patch'],
       groupName: 'npm non-major dependencies',
     },
+    {
+      description: 'Peer dependency ranges are part of the public API: widen them instead of bumping.',
+      matchDepTypes: ['peerDependencies'],
+      rangeStrategy: 'widen',
+    },
   ],
 }

@@ -65,6 +65,7 @@
     "@famiglio/editorconfig": "catalog:",
     "@famiglio/eslint-plugin": "catalog:",
     "@famiglio/prettier-config": "catalog:",
+    "@famiglio/sbx": "catalog:",
     "@famiglio/vscode-config": "catalog:",
     "@typescript/native": "catalog:",
     "cspell": "catalog:",
