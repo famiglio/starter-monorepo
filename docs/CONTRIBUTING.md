@@ -1,10 +1,10 @@
 # Contributing
 
-Thank you for helping improve starter-package. This guide explains how to propose a change and where to find the detailed contributor guides.
+Thank you for helping improve starter-monorepo. This guide explains how to propose a change and where to find the detailed contributor guides.
 
 ## Ways to Contribute
 
-- **Report a bug:** [open an issue](https://github.com/famiglio/starter-package/issues/new/choose) with the version, what you did, what you expected and what happened. Include the smallest code that shows the problem.
+- **Report a bug:** [open an issue](https://github.com/famiglio/starter-monorepo/issues/new/choose) with the version, what you did, what you expected and what happened. Include the smallest code that shows the problem.
 - **Suggest a feature:** open an issue that describes the problem you want to solve before you write the code, so that we can agree on the approach.
 - **Fix or improve something:** open a pull request. For anything larger than a small fix, open an issue first.
 - **Report a security problem:** do not open a public issue. Follow the [security policy](./SECURITY.md).

@@ -1,14 +1,13 @@
 {
-  "name": "starter-package",
-  "version": "1.0.0",
-  "description": "Starter template for TypeScript npm packages with the Famiglio toolchain: ESLint, Prettier, CSpell, Commitlint, Lefthook, Vitest and drpx releases",
+  "name": "starter-monorepo",
+  "private": true,
+  "description": "Starter template for TypeScript monorepos with the Famiglio toolchain: Turborepo, ESLint, Prettier, CSpell, Commitlint, Lefthook, Vitest and Changesets releases",
   "keywords": [
     "starter",
     "template",
     "boilerplate",
     "typescript",
-    "npm-package",
-    "library",
+    "monorepo",
     "esm",
     "eslint",
     "prettier",
@@ -17,15 +16,16 @@
     "lefthook",
     "vitest",
     "changesets",
-    "famiglio"
+    "famiglio",
+    "turborepo"
   ],
-  "homepage": "https://github.com/famiglio/starter-package#readme",
+  "homepage": "https://github.com/famiglio/starter-monorepo#readme",
   "bugs": {
-    "url": "https://github.com/famiglio/starter-package/issues"
+    "url": "https://github.com/famiglio/starter-monorepo/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/famiglio/starter-package.git"
+    "url": "git+https://github.com/famiglio/starter-monorepo.git"
   },
   "license": "MIT",
   "author": {
@@ -34,38 +34,22 @@
     "url": "https://dcdavidev.me"
   },
   "type": "module",
-  "exports": {
-    "./package.json": "./package.json",
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
-    }
-  },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist",
-    "LICENSE"
-  ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "turbo run build",
     "commit": "czg",
     "fmt": "prettier --ignore-unknown --write .",
     "fmt:check": "prettier --ignore-unknown --check .",
-    "lint": "pnpm run lint:spelling && pnpm run lint:types && pnpm run lint:workspace && pnpm run fmt:check",
-    "lint:fix": "pnpm run lint:spelling && pnpm run lint:types && pnpm run lint:workspace:fix && pnpm run fmt",
-    "lint:spelling": "cspell --no-progress --no-summary .",
-    "lint:types": "tsc -p tsconfig.json",
+    "lint": "turbo run lint && turbo run lint:types",
+    "lint:fix": "turbo run lint:fix && turbo run lint:types",
+    "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
+    "lint:types": "turbo run lint:types",
     "lint:workspace": "eslint --no-warn-ignored .",
     "lint:workspace:fix": "eslint --no-warn-ignored --fix .",
     "prepare": "lefthook install",
-    "release:publish": "pnpm build && drpx",
-    "release:version": "changeset version",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    "preview:pack": "turbo run preview:pack",
+    "release:publish": "turbo run build && drpx",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage"
   },
   "devDependencies": {
     "@changesets/changelog-github": "catalog:",
@@ -79,24 +63,18 @@
     "@famiglio/editorconfig": "catalog:",
     "@famiglio/eslint-plugin": "catalog:",
     "@famiglio/prettier-config": "catalog:",
-    "@famiglio/typescript-config": "catalog:",
     "@famiglio/vscode-config": "catalog:",
-    "@types/node": "catalog:",
     "@typescript/native": "catalog:",
-    "@vitest/coverage-v8": "catalog:",
     "cspell": "catalog:",
     "czg": "catalog:",
     "eslint": "catalog:",
     "lefthook": "catalog:",
     "prettier": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "turbo": "catalog:",
+    "typescript": "catalog:"
   },
   "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": ">=26"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }
